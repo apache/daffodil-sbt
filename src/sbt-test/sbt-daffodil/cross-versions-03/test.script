@@ -43,9 +43,12 @@
 
 $ exists bundle/target/release/test-plugin-0.1-daffodil400.jar
 $ exists bundle/target/release/test-schema-0.1-daffodil400.bin
+$ exists bundle/target/release/test-schema-0.1-withname-daffodil400.bin
 
 $ exists bundle/target/release/test-plugin-0.1-daffodil3100.jar
 $ exists bundle/target/release/test-schema-0.1-daffodil3100.bin
+$ exists bundle/target/release/test-schema-0.1-withname-daffodil3100.bin
 
 $ exists bundle/target/release/test-plugin-0.1-daffodil3110.jar
 $ exists bundle/target/release/test-schema-0.1-daffodil3110.bin
+$ exists bundle/target/release/test-schema-0.1-withname-daffodil3110.bin
