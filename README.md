@@ -241,16 +241,19 @@ It can sometimes be useful to add a saved parser as a dependency, causing SBT
 to download a saved parser published to a repository. This plugin enriches
 `ModuleID` with the `daffodilBin(...)` function to simplify this. The function
 requires a version to specify Daffodil compatibility of the saved parser--it
-should usually be `daffodilVersion.value`. For example:
+should usually be `daffodilVersion.value`. It also accepts an optional `name`
+parameter that should match the `name` parameter in `DaffodilBinInfo`. For
+example:
 
 ```scala
 libraryDependencies ++= Seq(
-  ("org.example" % "dfdl-fmt" % "1.0.0").daffodilBin(daffodilVersion.value)
+  ("org.example" % "dfdl-fmt" % "1.0.0").daffodilBin(daffodilVersion.value),
+  ("org.example" % "dfdl-fmt" % "1.0.0").daffodilBin(daffodilVersion.value, name = Some("file"))
 )
 ```
 
-This example adds a dependency to a saved parser for dfdl-fmt compatible with
-`daffodilVersion`.
+This example adds a dependency to two saved parsers for dfdl-fmt compatible
+with `daffodilVersion`, one without a name and one with "file" as its name.
 
 Note that because saved parsers are not jars, SBT will only download the saved
 parser--it will not do anything else like add it to the classpath. It is left

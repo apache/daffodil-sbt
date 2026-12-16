@@ -117,7 +117,7 @@ object DaffodilPlugin extends AutoPlugin {
 
       /**
        * Specify that a ModuleID is to a saved parser compatible with a specific version of
-       * Daffodil. For example:
+       * Daffodil and optional name matching that of DaffodilBinInfo. For example:
        *
        *   libraryDependences ++= Seq(
        *     "org.example" % "dfdl-fmt" % "1.0.0" daffodilBin(daffodilVersion.value)
@@ -132,10 +132,11 @@ object DaffodilPlugin extends AutoPlugin {
        * project A, then project B must also list Foo as a dependency with daffodilBin(...) if
        * it needs the saved parser.
        */
-      def daffodilBin(daffodilVersion: String): ModuleID = {
+      def daffodilBin(daffodilVersion: String, name: Option[String] = None): ModuleID = {
+        val classifier = packageBinClassifier(name, daffodilVersion, Compile)
         moduleId
           .artifacts(
-            Artifact(moduleId.name, "parser", "bin", daffodilVersionId(daffodilVersion))
+            Artifact(moduleId.name, "parser", "bin", classifier)
           )
           .withConfigurations(Some("provided"))
       }
@@ -632,14 +633,7 @@ object DaffodilPlugin extends AutoPlugin {
      */
     daffodilFlattenSchemas / publishArtifact := false,
 
-    daffodilFlattenSchemas / artifact := Artifact(
-      name.value,
-      "flat",
-      "zip",
-      Some("flat"),
-      Vector(),
-      None
-    ),
+    daffodilFlattenSchemas / artifact := Artifact(name.value, "flat", "zip", "flat"),
 
     /**
      * Only grab the file types that need to be flattened. These files are only
@@ -894,7 +888,7 @@ object DaffodilPlugin extends AutoPlugin {
       daffodilPackageBinVersions.value.flatMap { daffodilVersion =>
         daffodilPackageBinInfos.value.map { dbi =>
           val classifier = packageBinClassifier(dbi.name, daffodilVersion, configuration.value)
-          Artifact(name.value, "parser", "bin", Some(classifier), Vector(), None)
+          Artifact(name.value, "parser", "bin", classifier)
         }
       }.toSeq
     },

@@ -37,7 +37,8 @@ val schema = (project in file("schema"))
       ("com.example" % "test-plugin" % "0.1").daffodilPlugin(daffodilVersion.value)
     ),
     daffodilPackageBinInfos := Seq(
-      DaffodilBinInfo("/com/example/test.dfdl.xsd")
+      DaffodilBinInfo("/com/example/test.dfdl.xsd"),
+      DaffodilBinInfo("/com/example/test.dfdl.xsd", name = Some("withname"))
     )
   )
   .daffodilProject(crossDaffodilVersions = Seq("3.11.0", "4.0.0"))
@@ -50,7 +51,8 @@ val bundle = (project in file("bundle"))
     daffodilVersion := "3.10.0",
     libraryDependencies ++= Seq(
       ("com.example" % "test-plugin" % "0.1").daffodilPlugin(daffodilVersion.value),
-      ("com.example" % "test-schema" % "0.1").daffodilBin(daffodilVersion.value)
+      ("com.example" % "test-schema" % "0.1").daffodilBin(daffodilVersion.value),
+      ("com.example" % "test-schema" % "0.1").daffodilBin(daffodilVersion.value, name = Some("withname"))
     ),
     Compile / resourceGenerators += Def.task {
       // copy plugins and saved parsers to a "release" directory
